@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">🧾 Покупатели</h2>
+        <span class="text-muted">Всего заказов: {{ orders|length }}</span>
+    </div>
+
+    {% if orders %}
+
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="table-responsive">
+
+            <table class="table align-middle mb-0">
+
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">Покупатель</th>
+                        <th>Товар</th>
+                        <th>Цена</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for order in orders %}
+                    <tr class="border-top">
+
+                        <td class="ps-4">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center"
+                                     style="width:40px; height:40px;">
+                                    {{ order.name|slice:":1" }}
+                                </div>
+                                <div>
+                                    <div class="fw-semibold">{{ order.name }}</div>
+                                </div>
+                            </div>
+                        </td>
+
+                        <!-- Товар -->
+                        <td>
+                            <span class="fw-medium">{{ order.product }}</span>
+                        </td>
+
+                        <!-- Цена -->
+                        <td>
+                            <span class="badge bg-success px-3 py-2 fs-6">
+                                {{ order.price }} ₸
+                            </span>
+                        </td>
+
+                    </tr>
+                {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+    {% else %}
+
+        <div class="text-center py-5">
+            <h5 class="mb-3">Пока нет заказов</h5>
+            <p class="text-muted">Здесь появятся первые покупатели</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

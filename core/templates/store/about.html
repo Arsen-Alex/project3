@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}
+О нас - Arsen Shop
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold mb-3">О Arsen Shop</h1>
+        <p class="text-muted fs-5">
+            Мы делаем покупки простыми, быстрыми и удобными
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-lg rounded-4 p-5 mb-5 text-center">
+        <h4 class="fw-semibold mb-3">Кто мы?</h4>
+        <p class="text-muted">
+            Arsen Shop — это современный онлайн-магазин, где вы можете найти качественные товары
+            по доступным ценам. Мы стремимся дать лучший опыт покупок без лишних сложностей.
+        </p>
+    </div>
+
+    <div class="row g-4 text-center">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                <i class="bi bi-lightning-charge fs-1 mb-3"></i>
+                <h5 class="fw-semibold">Быстро</h5>
+                <p class="text-muted">Мгновенная обработка заказов и удобный интерфейс</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                <i class="bi bi-shield-check fs-1 mb-3"></i>
+                <h5 class="fw-semibold">Надёжно</h5>
+                <p class="text-muted">Безопасные платежи и проверенные товары</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                <i class="bi bi-star fs-1 mb-3"></i>
+                <h5 class="fw-semibold">Качество</h5>
+                <p class="text-muted">Мы отбираем только лучшие предложения</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-5">
+        <a href="{% url 'product_list' %}" class="btn btn-dark px-5 py-2 rounded-3">
+            Перейти к товарам
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

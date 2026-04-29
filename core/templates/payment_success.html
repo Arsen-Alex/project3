@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+
+    <div class="card shadow-lg border-0 rounded-4 text-center p-5" style="max-width: 500px; width: 100%;">
+
+        <div class="mb-4">
+            <i class="bi bi-check-circle-fill text-success" style="font-size: 70px;"></i>
+        </div>
+
+        <h2 class="fw-bold mb-3">Оплата прошла успешно</h2>
+
+        <p class="text-muted mb-4">
+            Спасибо за покупку 🙌 <br>
+            Ваш заказ уже обрабатывается
+        </p>
+
+        <div class="d-grid gap-2">
+            <a href="{% url 'product_list' %}" class="btn btn-dark py-2 rounded-3">
+                Продолжить покупки
+            </a>
+
+            <a href="{% url 'view_cart' %}" class="btn btn-outline-secondary rounded-3">
+                Перейти в корзину
+            </a>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

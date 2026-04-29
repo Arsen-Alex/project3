@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+
+  <div class="row g-5 align-items-center">
+
+    <div class="col-md-6 text-center">
+      <div class="product-image-wrapper d-flex align-items-center justify-content-center">
+
+        {% if product.image %}
+          <img src="{{ product.image.url }}"
+               alt="{{ product.name }}"
+               class="img-fluid w-100 h-100">
+        {% else %}
+          <span class="text-muted">Нет изображения</span>
+        {% endif %}
+
+      </div>
+    </div>
+
+    <div class="col-md-6">
+
+      <h2 class="fw-bold mb-3">{{ product.name }}</h2>
+
+      <p class="text-muted mb-4" style="line-height: 1.6;">
+        {{ product.description }}
+      </p>
+
+      <div class="mb-4">
+        <span class="fs-3 fw-bold text-success">
+          {{ product.price }} ₸
+        </span>
+      </div>
+
+      <form method="post" action="{% url 'add_to_cart' product.id %}" class="d-flex flex-column gap-3">
+        {% csrf_token %}
+
+        <button type="submit"
+                class="btn btn-dark py-3 fw-semibold add-to-cart"
+                data-id="{{ product.id }}">
+          🛒 Добавить в корзину
+        </button>
+
+        <div class="d-flex gap-2">
+          <a href="{% url 'view_cart' %}" class="btn btn-outline-dark w-50">
+            Перейти в корзину
+          </a>
+
+          <a href="{% url 'product_list' %}" class="btn btn-outline-secondary w-50">
+            ← Назад
+          </a>
+        </div>
+      </form>
+
+      <div class="mt-5">
+        <div class="d-flex gap-4 text-muted small">
+          <div>✔ Быстрая доставка</div>
+          <div>✔ Гарантия качества</div>
+          <div>✔ Безопасная оплата</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

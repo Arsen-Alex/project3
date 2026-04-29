@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+
+    <div class="card border-0 shadow-lg rounded-4 p-4" style="max-width: 420px; width: 100%;">
+
+        <h3 class="fw-bold text-center mb-4">Вход в аккаунт</h3>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                {{ form.username.label_tag }}
+                {{ form.username }}
+            </div>
+
+            <div class="mb-3">
+                {{ form.password.label_tag }}
+                {{ form.password }}
+            </div>
+
+            <button type="submit" class="btn btn-dark w-100 py-2 rounded-3">
+                Войти
+            </button>
+        </form>
+
+        <p class="text-center mt-3 text-muted small">
+            Нет аккаунта?
+            <a href="{% url 'register' %}" class="text-decoration-none">Регистрация</a>
+        </p>
+
+    </div>
+
+</div>
+{% endblock %}
